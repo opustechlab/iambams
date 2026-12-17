@@ -75,7 +75,7 @@
   .about { max-width: 44ch; margin-top: 8px; color: var(--soft); }
 
   /* Payment icons */
-  .icons { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .icons { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
   .icons button { display: grid; justify-items: center; align-content: start; gap: 8px; width: 100%; height: 100%; padding: 12px 2px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-size: .95rem; line-height: 1.25; cursor: pointer; }
   .icons button:hover { background: var(--desk); }
   .icons svg { width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -251,6 +251,7 @@
     .brand svg { width: 40px; height: 27px; }
     .lang button { min-width: 36px; padding-inline: 6px; }
     .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .icons li:last-child { grid-column: 2; }
     .who { gap: 18px; align-items: flex-start; }
     .who img { width: 100px; height: 120px; }
   }
@@ -345,6 +346,7 @@
   <symbol id="i-qris" viewBox="0 0 48 48"><path d="M8 8h12v12H8zM28 8h12v12H28zM8 28h12v12H8zM13 13h2v2h-2zM33 13h2v2h-2zM13 33h2v2h-2zM28 28h5v5M40 28v5M28 40v-2M33 40h2v-3M40 38v2"/></symbol>
   <symbol id="i-wallet" viewBox="0 0 48 48"><path d="M8 15v22a3 3 0 003 3h27a3 3 0 003-3V18a3 3 0 00-3-3H11.500A3.500 3.500 0 018 11.500 3.500 3.500 0 0111.500 8H35v7M41 24h-8a4 4 0 000 8h8M33.500 28h.01"/></symbol>
   <symbol id="i-card" viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="M5 17h38M11 24h8v6h-8zM15 24v6M30 31h7M26 31h.01"/></symbol>
+  <symbol id="i-retail" viewBox="0 0 48 48"><path d="M9 9h30l4 10a4.750 4.750 0 01-9.500 0 4.750 4.750 0 01-9.500 0 4.750 4.750 0 01-9.500 0A4.750 4.750 0 015 19zM9 24v16h30V24M20 40V30h8v10"/></symbol>
   <symbol id="i-debit" viewBox="0 0 48 48"><path d="M21 27a8 8 0 0011.500.500l6-6A8 8 0 0027 10l-3 3M27 21a8 8 0 00-11.500-.500l-6 6A8 8 0 0021 38l3-3"/></symbol>
   <symbol id="i-payout" viewBox="0 0 48 48"><rect x="5" y="22" width="38" height="18" rx="3"/><circle cx="24" cy="31" r="4"/><path d="M11 31h.01M37 31h.01M24 16V6M19 10.500L24 6l5 4.500"/></symbol>
 </svg>
@@ -365,6 +367,7 @@
       <li><button type="button" data-open><svg aria-hidden="true"><use href="#i-qris"/></svg>QRIS</button></li>
       <li><button type="button" data-open><svg aria-hidden="true"><use href="#i-wallet"/></svg>E-wallet</button></li>
       <li><button type="button" data-open><svg aria-hidden="true"><use href="#i-card"/></svg>Credit card</button></li>
+      <li><button type="button" data-open><svg aria-hidden="true"><use href="#i-retail"/></svg>Retail</button></li>
       <li><button type="button" data-open><svg aria-hidden="true"><use href="#i-debit"/></svg>Direct debit</button></li>
       <li><button type="button" data-open><svg aria-hidden="true"><use href="#i-payout"/></svg>Disbursement</button></li>
     </ul>
@@ -420,7 +423,7 @@
         </details>
         <details name="method">
           <summary><svg aria-hidden="true"><use href="#i-qris"/></svg>QRIS <span>scan to pay</span></summary>
-          <p>One QR code that any Indonesian banking or wallet app can scan.</p>
+          <p>One QR code that any Indonesian banking or wallet app can scan. I built the acquirer system from scratch, in collaboration with PTEN.</p>
         </details>
         <details name="method">
           <summary><svg aria-hidden="true"><use href="#i-wallet"/></svg>E-wallet <span>app balance</span></summary>
@@ -429,6 +432,10 @@
         <details name="method">
           <summary><svg aria-hidden="true"><use href="#i-card"/></svg>Credit card <span>card payment</span></summary>
           <p>The card is checked and charged while the customer waits on the checkout page.</p>
+        </details>
+        <details name="method">
+          <summary><svg aria-hidden="true"><use href="#i-retail"/></svg>Retail <span>pay at a store</span></summary>
+          <p>The customer gets a payment code and pays at the cashier of a retail store.</p>
         </details>
         <details name="method">
           <summary><svg aria-hidden="true"><use href="#i-debit"/></svg>Direct debit <span>linked account</span></summary>
@@ -498,7 +505,8 @@
             <li>Design the technical architecture for new modules, present it to the team and divide up the tasks.</li>
             <li>Build open APIs that merchants use to connect their websites and apps to Duitku, and write the integration documents.</li>
             <li>Integrate partner banks for virtual accounts, direct debit and disbursement.</li>
-            <li>Connect QRIS, e-wallet and credit card payments, so merchants can accept them through one integration.</li>
+            <li>Built a QRIS acquirer system from scratch, in collaboration with PTEN.</li>
+            <li>Connect e-wallet, credit card and retail store payments, so merchants can accept them through one integration.</li>
             <li>Rolled out Bank Indonesia's SNAP standard across payment services with partner banks.</li>
             <li>Develop new features from the first plan to launch, mostly on the backend with some front-end work.</li>
             <li>Find and fix bugs in payment services, and keep the platform available for merchants.</li>
@@ -578,7 +586,9 @@
     'linked account': 'rekening terhubung',
     'payout': 'kirim dana',
     "The customer transfers to an account number made for their order. I worked on the connections with partner banks and moved them to Bank Indonesia's SNAP standard.": 'Pelanggan mentransfer ke nomor rekening yang dibuat khusus untuk pesanannya. Saya mengerjakan koneksi dengan bank mitra dan memindahkannya ke standar SNAP Bank Indonesia.',
-    'One QR code that any Indonesian banking or wallet app can scan.': 'Satu kode QR yang bisa dipindai semua aplikasi bank dan dompet digital di Indonesia.',
+    'One QR code that any Indonesian banking or wallet app can scan. I built the acquirer system from scratch, in collaboration with PTEN.': 'Satu kode QR yang bisa dipindai semua aplikasi bank dan dompet digital di Indonesia. Saya membangun sistem acquirer-nya dari nol, berkolaborasi dengan PTEN.',
+    'pay at a store': 'bayar di gerai',
+    'The customer gets a payment code and pays at the cashier of a retail store.': 'Pelanggan mendapat kode pembayaran, lalu membayar di kasir gerai retail.',
     'The customer approves the payment in their wallet app and the merchant gets the result.': 'Pelanggan menyetujui pembayaran di aplikasi dompet digitalnya, lalu merchant menerima hasilnya.',
     'The card is checked and charged while the customer waits on the checkout page.': 'Kartu diperiksa dan ditagih selagi pelanggan menunggu di halaman pembayaran.',
     'The customer links a bank account once, then pays from it directly.': 'Pelanggan menghubungkan rekening bank sekali saja, lalu membayar langsung dari sana.',
@@ -618,7 +628,8 @@
     'Design the technical architecture for new modules, present it to the team and divide up the tasks.': 'Merancang arsitektur teknis untuk modul baru, mempresentasikannya ke tim, dan membagi tugas.',
     'Build open APIs that merchants use to connect their websites and apps to Duitku, and write the integration documents.': 'Membuat open API yang dipakai merchant untuk menghubungkan website dan aplikasinya ke Duitku, serta menulis dokumen integrasinya.',
     'Integrate partner banks for virtual accounts, direct debit and disbursement.': 'Mengintegrasikan bank mitra untuk virtual account, direct debit, dan disbursement.',
-    'Connect QRIS, e-wallet and credit card payments, so merchants can accept them through one integration.': 'Menghubungkan pembayaran QRIS, e-wallet, dan kartu kredit supaya merchant bisa menerimanya lewat satu integrasi.',
+    'Built a QRIS acquirer system from scratch, in collaboration with PTEN.': 'Membangun sistem acquirer QRIS dari nol, berkolaborasi dengan PTEN.',
+    'Connect e-wallet, credit card and retail store payments, so merchants can accept them through one integration.': 'Menghubungkan pembayaran e-wallet, kartu kredit, dan gerai retail supaya merchant bisa menerimanya lewat satu integrasi.',
     "Rolled out Bank Indonesia's SNAP standard across payment services with partner banks.": 'Menerapkan standar SNAP Bank Indonesia di layanan pembayaran bersama bank mitra.',
     'Develop new features from the first plan to launch, mostly on the backend with some front-end work.': 'Mengembangkan fitur baru dari perencanaan sampai rilis, lebih banyak di backend dan sebagian front end.',
     'Find and fix bugs in payment services, and keep the platform available for merchants.': 'Mencari dan memperbaiki bug di layanan pembayaran, serta menjaga platform tetap bisa dipakai merchant.',
